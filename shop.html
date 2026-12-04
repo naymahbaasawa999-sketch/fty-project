@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free The Youth</title>
+    <meta name="description" content="Free The Youth is a Ghanaian streetwear and lifestyle brand celebrating 
+       creativity, self-expression,youth culture and African identity through bold fashion">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- PROMO TOP BAR -->
+    <div
+        style="background:#00c2a8;color:#fff;text-align:center;padding:8px 10px;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap;">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            🔥 FREE DELIVERY IN ACCRA ON ORDERS OVER $100 &nbsp;&nbsp;|&nbsp;&nbsp; 🎉 USE CODE: FTY10 FOR 10% OFF
+            &nbsp;&nbsp;|&nbsp;&nbsp; ✨ NEW DROP: FTY x JORDAN COLLECTION OUT NOW &nbsp;&nbsp;|&nbsp;&nbsp; 🚚
+            NATIONWIDE DELIVERY AVAILABLE
+        </marquee>
+    </div>
+    <header class="site-header">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <img src="image/fty-logo.jpg">
+            </a>
+            <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html" aria-current="page">Shop</a><a href="index.html#about">About</a>
+            </nav>
+            <button class="cart-btn" data-cart-open aria-label="Open cart">
+                Cart <span class="badge" data-cart-count>0</span>
+            </button>
+            <button id="profile-nav-btn" onclick="openProfile()"
+                style="background:#00c2a8;color:#fff;border:none;padding:10px 16px;border-radius:20px;cursor:pointer;font-weight:600;margin-left:10px;">👤
+                Profile</button>
+        </div>
+    </header>
+    <main>
+        <section class="page-head">
+            <div class="container">
+                <h1>We don't just sell clothes.<br>We sell stories.</h1>
+                <p class="lead">Free The Youth streetwear from Accra.Tees, hoodies and
+                    accessories made by the youth, for the youth.</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="toolbar">
+                    <div class="chips" id="filters"></div>
+                    <div class="toolbar-right">
+                        <input type="search" id="search" placeholder="Search FTY…" aria-label="Search FTY">
+                        <select id="sort" aria-label="Sort products">
+                            <option value="featured">Featured</option>
+                            <option value="price-asc">Price: low to high</option>
+                            <option value="price-desc">Price: high to low</option>
+                            <option value="name">Name A-Z</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="result-count" id="result-count"></p>
+                <div class="grid" id="product-grid"></div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Free The Youth. All rights reserved.
+            </p>
+        </div>
+    </footer><!-- Cart drawer -->
+    <div class="overlay" data-cart-close></div>
+    <aside class="cart" id="cart" aria-hidden="true" aria-label="Shopping 
+        cart">
+        <div class="cart-head">
+            <h2>Your cart</h2>
+            <button class="icon-btn" data-cart-close aria-label="Close 
+             cart">✕</button>
+        </div>
+        <ul class="cart-items" id="cart-items"></ul>
+        <div class="cart-foot">
+            <div class="cart-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+            <button class="btn btn-block" data-checkout>Checkout</button>
+        </div>
+    </aside>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/shop.js"></script>
+
+    <div id="profile-modal"
+        style="position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px;">
+        <div style="background:#fff;width:100%;max-width:480px;padding:30px;border-radius:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="margin:0;font-size:24px;">My Profile</h3>
+                <button onclick="closeProfile()"
+                    style="border:none;background:#eee;width:36px;height:36px;border-radius:50%;cursor:pointer;">×</button>
+            </div>
+
+            <!-- WHEN NOT LOGGED IN - SHOW LOGIN -->
+            <div id="profile-login">
+                <label style="display:block;font-weight:600;margin:18px 0 6px;">Full Name</label>
+                <input id="p-name" placeholder="e.g. Kwame Mensah"
+                    style="width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;">
+                <label style="display:block;font-weight:600;margin:18px 0 6px;">Phone</label>
+                <input id="p-phone" placeholder="055 123 4567"
+                    style="width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;">
+                <label style="display:block;font-weight:600;margin:18px 0 6px;">Address</label>
+                <input id="p-address" placeholder="Osu, Accra"
+                    style="width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;">
+                <button onclick="saveProfile()"
+                    style="width:100%;padding:14px;margin-top:20px;background:#00c2a8;color:#fff;border:none;border-radius:10px;font-weight:bold;cursor:pointer;">Save
+                    / Login</button>
+            </div>
+
+            <!-- WHEN LOGGED IN - SHOW DETAILS -->
+            <div id="profile-details" style="display:none;text-align:center;">
+                <div style="width:80px;height:80px;background:#00c2a8;color:#fff;font-size:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:20px auto;"
+                    id="p-avatar">K</div>
+                <h3 id="p-show-name" style="margin:5px 0;">Kwame Mensah</h3>
+                <p id="p-show-phone" style="color:#666;margin:5px 0;">055 123 4567</p>
+                <p id="p-show-address" style="color:#666;margin:5px 0;">Osu, Accra</p>
+                <p style="background:#eafff3;color:#00a86b;padding:10px;border-radius:10px;margin-top:15px;">✅ Logged in
+                </p>
+                <button onclick="logoutProfile()"
+                    style="width:100%;padding:13px;margin-top:15px;background:#ff4444;color:#fff;border:none;border-radius:10px;cursor:pointer;">Logout</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function updateNavProfile() {
+            var btn = document.getElementById('profile-nav-btn');
+            var saved = localStorage.getItem('myProfile');
+            if (!btn) return;
+            if (saved) {
+                var u = JSON.parse(saved);
+                // Change button to show initial - login button don "lost"
+                btn.textContent = '👤 ' + u.name.split(' ')[0]; // e.g. 👤 Kwame
+                btn.style.background = '#00c2a8';
+            } else {
+                btn.textContent = '👤 Profile';
+            }
+        }
+        function openProfile() {
+            var m = document.getElementById('profile-modal');
+            var saved = localStorage.getItem('myProfile');
+            if (saved) {
+                var u = JSON.parse(saved);
+                document.getElementById('profile-login').style.display = 'none';
+                document.getElementById('profile-details').style.display = 'block';
+                document.getElementById('p-show-name').textContent = u.name;
+                document.getElementById('p-show-phone').textContent = u.phone;
+                document.getElementById('p-show-address').textContent = u.address;
+                document.getElementById('p-avatar').textContent = u.name.charAt(0).toUpperCase();
+            } else {
+                document.getElementById('profile-login').style.display = 'block';
+                document.getElementById('profile-details').style.display = 'none';
+            }
+            m.style.display = 'flex';
+        }
+        function closeProfile() { document.getElementById('profile-modal').style.display = 'none'; }
+        function saveProfile() {
+            var name = document.getElementById('p-name').value;
+            var phone = document.getElementById('p-phone').value;
+            var address = document.getElementById('p-address').value;
+            if (!name || !phone) { alert('Please enter name and phone'); return; }
+            localStorage.setItem('myProfile', JSON.stringify({ name: name, phone: phone, address: address }));
+            updateNavProfile();
+            openProfile();
+        }
+        function logoutProfile() {
+            localStorage.removeItem('myProfile');
+            updateNavProfile();
+            openProfile();
+        }
+        // When page loads, check if person don login before
+        updateNavProfile();
+    </script>
+</body>
+
+</html>
